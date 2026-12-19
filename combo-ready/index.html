@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Combo Helper</title>
+  <link rel="stylesheet" href="overlay-art.css">
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <main>
+    <header class="heading">
+      <svg class="heading-icon" viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M20 29l-3 3a5 5 0 0 1-7-7l8-8a5 5 0 0 1 7 0m3 2 3-3a5 5 0 0 1 7 7l-8 8a5 5 0 0 1-7 0m-4-3 10-10"
+              transform="rotate(-12 24 24)" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round"/>
+        <path d="M11 13h8M10 16v-3m28 19v3h-8" fill="none" stroke="currentColor" stroke-width="1.25" opacity=".42"/>
+      </svg>
+      <div>
+        <h1>Combo Helper</h1>
+        <p id="status" role="status">Connecting to Companion…</p>
+      </div>
+    </header>
+
+    <section class="saved-combos" aria-labelledby="combos-title">
+      <div class="list-heading">
+        <h2 id="combos-title">Combos</h2>
+        <button id="create-combo" type="button" disabled>+ Create combo</button>
+      </div>
+      <ul id="combo-list" aria-label="Saved combos"></ul>
+      <p id="no-combos" class="hint" hidden>No combos saved.</p>
+    </section>
+    <form id="settings" aria-label="Combo settings" hidden>
+      <div class="editor-header">
+        <h2 id="editor-title">Edit combo</h2>
+        <label class="enabled"><input id="combo-enabled" type="checkbox" checked> Enabled</label>
+        <button id="rename-combo" class="icon-button" type="button" aria-label="Rename combo" aria-expanded="false" aria-controls="name-row">✎</button>
+        <button id="cancel-combo" type="button" hidden>Cancel</button>
+      </div>
+      <div id="name-row" class="name-row" hidden>
+        <label>Combo name<input id="combo-name" maxlength="36" required></label>
+      </div>
+      <div class="conditions">
+        <div class="conditions-heading">
+          <div><h2>Conditions</h2><span id="condition-summary" class="field-caption">All required</span></div>
+          <div class="add-buttons">
+            <button type="button" data-add="buff">+ Buff</button>
+            <button type="button" data-add="skill">+ Skill</button>
+          </div>
+        </div>
+        <ol id="conditions"></ol>
+        <p id="no-conditions" class="hint">Add a buff or skill to track.</p>
+      </div>
+      <datalist id="seen-buffs"></datalist>
+      <p id="learn-status" class="hint" role="status"></p>
+      <details class="overlay-settings">
+        <summary>
+          <span id="appearance-art" class="overlay-art" data-icon="gold-flare" aria-hidden="true">
+            <span class="art-face">
+              <img src="icon-art.jpg" alt="" draggable="false">
+              <span class="art-core"><i></i><i></i><i></i><i></i></span>
+            </span>
+          </span>
+          <span class="overlay-caption"><strong>Overlay &amp; alert</strong><small id="appearance-summary"></small></span>
+          <span class="chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="overlay-settings-body">
+          <div class="appearance">
+            <label for="overlay-icon">Overlay icon
+              <select id="overlay-icon">
+                <option value="gold-flare">Gold Flare</option>
+                <option value="arc-bolt">Arc Bolt</option>
+                <option value="ruby-target">Ruby Target</option>
+                <option value="meteor-crest">Meteor Crest</option>
+                <option value="jade-wings">Jade Wings</option>
+                <option value="moon-sigil">Moon Sigil</option>
+                <option value="void-shard">Void Shard</option>
+                <option value="thunder-bolt">Thunder Bolt</option>
+              </select>
+            </label>
+            <label for="overlay-animation">Animation
+              <select id="overlay-animation">
+                <option value="off">Off</option>
+                <option value="ring" selected>Ring Wave</option>
+                <option value="pulse">Soft pulse</option>
+                <option value="pop">Pop</option>
+                <option value="sweep">Light Sweep</option>
+                <option value="orbit">Orbit Sparks</option>
+                <option value="rise">Rise In</option>
+              </select>
+            </label>
+          </div>
+          <label for="overlay-lead">Show before ready
+            <select id="overlay-lead">
+              <option value="0">Off</option>
+              <option value="10">10 seconds</option>
+              <option value="5">5 seconds</option>
+              <option value="3">3 seconds</option>
+              <option value="2">2 seconds</option>
+              <option value="1">1 second</option>
+            </select>
+          </label>
+          <label for="sound">Alert sound
+            <select id="sound">
+              <option value="chime">Chime</option>
+              <option value="pulse">Pulse</option>
+              <option value="tts">Windows text-to-speech</option>
+              <option value="kokoro">Kokoro AI (English)</option>
+              <option value="off">Off</option>
+            </select>
+          </label>
+          <div id="speech-options" hidden>
+            <label for="voice">Voice</label>
+            <select id="voice"></select>
+            <label for="phrase">Alert text</label>
+            <input id="phrase" type="text" maxlength="100" placeholder="Combo ready">
+          </div>
+          <p id="kokoro-note" class="hint" hidden>Offline voice says “Combo Ready”.</p>
+          <div class="overlay-actions">
+            <button id="position" type="button" aria-pressed="false" disabled>Move icon</button>
+            <button id="test" type="button" disabled>Test alert</button>
+          </div>
+          <section id="position-options" hidden aria-label="Icon position">
+            <p class="hint">Drag the icon or use the arrows. Hold Shift to move faster.</p>
+            <div id="nudge" class="nudge-controls" role="group" aria-label="Move icon on screen">
+              <button type="button" data-x="-1" data-y="0" aria-label="Move left" disabled>←</button>
+              <button type="button" data-x="0" data-y="-1" aria-label="Move up" disabled>↑</button>
+              <button type="button" data-x="0" data-y="1" aria-label="Move down" disabled>↓</button>
+              <button type="button" data-x="1" data-y="0" aria-label="Move right" disabled>→</button>
+            </div>
+          </section>
+        </div>
+      </details>
+    </form>
+    <div class="save-row">
+      <p id="message" class="hint" role="status"></p>
+      <button class="primary" id="save" type="button" disabled hidden>Save combo</button>
+    </div>
+  </main>
+  <template id="combo-template">
+    <li class="combo-entry">
+      <button class="combo-open" type="button" aria-pressed="false" aria-controls="settings">
+        <span class="overlay-art" aria-hidden="true">
+          <span class="art-face">
+            <img src="icon-art.jpg" alt="" draggable="false">
+            <span class="art-core"><i></i><i></i><i></i><i></i></span>
+          </span>
+        </span>
+        <strong data-combo-name></strong>
+        <span data-combo-status></span>
+      </button>
+      <button type="button" class="icon-button delete-combo" data-delete aria-expanded="false">
+        <span class="bin-icon" aria-hidden="true"></span>
+      </button>
+    </li>
+  </template>
+  <template id="delete-template">
+    <div class="delete-confirmation" role="group" aria-label="Confirm combo deletion">
+      <strong data-delete-label></strong>
+      <div class="delete-actions">
+        <button type="button" data-keep>Cancel</button>
+        <button type="button" data-confirm-delete>Delete combo</button>
+      </div>
+    </div>
+  </template>
+  <template id="condition-template">
+    <li class="condition">
+      <div class="condition-heading">
+        <strong data-label></strong>
+        <span class="condition-state" data-state="pending"></span>
+        <button type="button" class="remove" data-remove>×</button>
+      </div>
+      <div class="condition-inputs"></div>
+    </li>
+  </template>
+  <template id="buff-input">
+    <input data-value inputmode="numeric" pattern="[0-9]+" maxlength="10" list="seen-buffs" placeholder="Effect ID">
+    <button type="button" class="learn" data-learn>Learn</button>
+  </template>
+  <template id="skill-input">
+    <select data-value><option value="">Select skill</option></select>
+    <label class="manual-input">
+      <span aria-hidden="true">CD</span>
+      <input data-manual type="number" min="0" step="any" inputmode="decimal" placeholder="Auto">
+      <span aria-hidden="true">s</span>
+    </label>
+  </template>
+  <template id="self-buff-options">
+    <details class="self-buff-settings">
+      <summary>Cooldown trigger <span data-trigger-summary>Auto</span></summary>
+      <div class="trigger-body">
+        <label>Mode
+          <select data-trigger>
+            <option value="auto">Auto</option>
+            <option value="self-buff">Self buff</option>
+          </select>
+        </label>
+        <div class="effect-link" data-effect-link hidden>
+          <label>Self buff Effect ID
+            <input data-effect-id inputmode="numeric" pattern="[0-9]+" maxlength="10" placeholder="Enter Effect ID">
+          </label>
+          <button type="button" class="learn" data-learn-effect>Learn effect</button>
+        </div>
+        <div class="effect-link" data-candidates hidden>
+          <label>Detected effects<select data-effect-choices></select></label>
+          <button type="button" class="learn" data-use-effect disabled>Use effect</button>
+        </div>
+      </div>
+    </details>
+  </template>
+  <script src="/_sdk/a2.js"></script>
+  <script src="skill-catalog.js"></script>
+  <script src="tracker.js"></script>
+  <script src="learning.js"></script>
+  <script src="kokoro-clip.js"></script>
+  <script src="alert-audio.js"></script>
+  <script src="overlays.js"></script>
+  <script src="panel.js"></script>
+</body>
+</html>

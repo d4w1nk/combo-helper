@@ -1,0 +1,186 @@
+.overlay-art {
+  --icon-line: #ffc45f;
+  display: block;
+  position: relative;
+  aspect-ratio: 1;
+  isolation: isolate;
+}
+.art-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 18%;
+  background: #201001;
+}
+.overlay-art img {
+  position: absolute;
+  width: 449%;
+  height: 153%;
+  left: -324%;
+  top: -23.6%;
+  max-width: none;
+  pointer-events: none;
+  user-select: none;
+}
+.overlay-art:not([data-icon="gold-flare"]) .art-face {
+  background: radial-gradient(circle at 50% 50%, var(--icon-center), var(--icon-edge, var(--icon-deep)) 80%, var(--icon-deep));
+  box-shadow: inset 0 0 0 1px var(--icon-line);
+}
+.overlay-art[data-icon="arc-bolt"] {
+  --icon-center: #116680;
+  --icon-edge: #092c47;
+  --icon-deep: #06111e;
+  --icon-line: #62d7f8;
+}
+.overlay-art[data-icon="ruby-target"] {
+  --icon-center: #7c214a;
+  --icon-edge: #3f132c;
+  --icon-deep: #1e0a1a;
+  --icon-line: #ff8ab1;
+}
+.overlay-art[data-icon="meteor-crest"] {
+  --icon-center: #8f3521;
+  --icon-deep: #2e1426;
+  --icon-line: #ffba6a;
+  --icon-highlight: #ffe9a6;
+  --icon-fill: #ff9b5b;
+}
+.overlay-art[data-icon="jade-wings"] {
+  --icon-center: #1a6859;
+  --icon-deep: #0b282f;
+  --icon-line: #8ef7bb;
+  --icon-highlight: #dffff0;
+  --icon-fill: #59cfaa;
+}
+.overlay-art[data-icon="moon-sigil"] {
+  --icon-center: #424885;
+  --icon-deep: #1a213f;
+  --icon-line: #c8ddff;
+  --icon-highlight: #faf3ff;
+  --icon-fill: #9ab8ff;
+}
+.overlay-art[data-icon="void-shard"] {
+  --icon-center: #733985;
+  --icon-deep: #2b1740;
+  --icon-line: #eea9ff;
+  --icon-highlight: #ffe4fb;
+  --icon-fill: #c272fb;
+}
+.overlay-art[data-icon="thunder-bolt"] {
+  --icon-center: #573710;
+  --icon-deep: #1b120e;
+  --icon-line: #ffd259;
+  --icon-highlight: #fff5a6;
+  --icon-fill: #fda721;
+}
+.overlay-art:not([data-icon="gold-flare"]) img { display: none; }
+.overlay-art:not([data-icon="gold-flare"]) .art-face::before {
+  content: "";
+  position: absolute;
+  inset: 15%;
+  border: 1px solid var(--icon-line);
+  opacity: .35;
+  transform: rotate(45deg) scale(.83);
+}
+.overlay-art[data-icon="arc-bolt"] .art-face::before,
+.overlay-art[data-icon="ruby-target"] .art-face::before { opacity: .66; }
+.overlay-art:is([data-icon="arc-bolt"], [data-icon="ruby-target"]) .art-face {
+  background: radial-gradient(circle at 50% 50%, var(--icon-center), var(--icon-edge) 65%, var(--icon-deep));
+}
+.overlay-art[data-icon="arc-bolt"] .art-face::after {
+  content: "";
+  position: absolute;
+  inset: 14% 25%;
+  background: linear-gradient(165deg, #effdff 8%, #8df0ff 52%, #38b5fb);
+  clip-path: polygon(61% 0, 12% 57%, 48% 55%, 33% 100%, 89% 39%, 52% 41%);
+}
+.overlay-art[data-icon="ruby-target"] .art-face::before { border-radius: 50%; transform: none; }
+.overlay-art[data-icon="ruby-target"] .art-face::after {
+  content: "";
+  position: absolute;
+  inset: 11%;
+  background:
+    linear-gradient(#ffc3d9, #ffc3d9) top center / 7% 24% no-repeat,
+    linear-gradient(#ffc3d9, #ffc3d9) bottom center / 7% 24% no-repeat,
+    linear-gradient(#ffc3d9, #ffc3d9) center left / 24% 7% no-repeat,
+    linear-gradient(#ffc3d9, #ffc3d9) center right / 24% 7% no-repeat;
+}
+.overlay-art[data-icon="ruby-target"] .art-core {
+  position: absolute;
+  inset: 37%;
+  transform: rotate(45deg);
+  border-radius: 16%;
+  background: linear-gradient(140deg, #ffe7ef, #ff6299);
+  box-shadow: 0 0 7px #ff77aa;
+}
+.overlay-art:not([data-icon="ruby-target"]) .art-core i {
+  position: absolute;
+  background: linear-gradient(150deg, var(--icon-highlight), var(--icon-fill));
+}
+[data-icon="meteor-crest"] .art-core i:nth-child(1) {
+  inset: 12% 13% 11% 12%;
+  clip-path: polygon(96% 3%, 84% 57%, 66% 79%, 45% 88%, 29% 99%, 34% 78%, 3% 91%, 30% 52%, 52% 37%);
+}
+[data-icon="meteor-crest"] .art-core i:nth-child(2) {
+  inset: 24% 23% 24% 26%;
+  background: #fcfcdd;
+  clip-path: polygon(100% 0, 83% 48%, 40% 81%, 62% 48%, 15% 75%, 49% 45%);
+}
+[data-icon="meteor-crest"] .art-core i:nth-child(3) {
+  inset: 54% 63% 20% 13%;
+  opacity: .66;
+  clip-path: polygon(100% 0, 86% 40%, 0 100%, 22% 54%);
+}
+[data-icon="jade-wings"] .art-core i:nth-child(-n+2) {
+  inset: 16% 50% 20% 9%;
+  clip-path: polygon(0 0, 67% 26%, 96% 62%, 100% 100%, 64% 73%, 36% 65%, 49% 52%, 19% 40%);
+}
+[data-icon="jade-wings"] .art-core i:nth-child(2) {
+  inset: 16% 9% 20% 50%;
+  transform: scaleX(-1);
+}
+[data-icon="jade-wings"] .art-core i:nth-child(3) {
+  inset: 32% 43% 44%;
+  background: var(--icon-highlight);
+  clip-path: polygon(50% 0, 100% 43%, 50% 100%, 0 43%);
+}
+[data-icon="moon-sigil"] .art-core i:nth-child(1) {
+  inset: 19% 25% 16% 16%;
+  border-radius: 50%;
+  mask: radial-gradient(circle at 72% 31%, transparent 0 40%, #000 43%);
+}
+[data-icon="moon-sigil"] .art-core i:nth-child(2),
+[data-icon="moon-sigil"] .art-core i:nth-child(3) {
+  inset: 17% 15% 52% 56%;
+  clip-path: polygon(50% 0, 63% 36%, 100% 50%, 63% 63%, 50% 100%, 36% 63%, 0 50%, 36% 36%);
+}
+[data-icon="moon-sigil"] .art-core i:nth-child(3) {
+  inset: 52% 13% 27% 69%;
+  opacity: .72;
+}
+[data-icon="void-shard"] .art-core i:nth-child(-n+2) {
+  inset: 10% 26% 9%;
+  clip-path: polygon(60% 0, 100% 29%, 63% 100%, 0 69%, 9% 26%);
+}
+[data-icon="void-shard"] .art-core i:nth-child(2) {
+  background: #6941af;
+  clip-path: polygon(60% 0, 100% 29%, 63% 100%, 42% 57%);
+  opacity: .74;
+}
+[data-icon="void-shard"] .art-core i:nth-child(3) {
+  inset: 47% 75% 24% 12%;
+  clip-path: polygon(52% 0, 100% 64%, 24% 100%, 0 52%);
+}
+[data-icon="void-shard"] .art-core i:nth-child(4) {
+  inset: 19% 12% 61% 77%;
+  clip-path: polygon(50% 0, 100% 55%, 30% 100%, 0 49%);
+}
+[data-icon="thunder-bolt"] .art-core i:nth-child(1) {
+  inset: 14% 17%;
+  clip-path: polygon(47% 4%, 87% 4%, 63% 39%, 96% 39%, 26% 97%, 41% 57%, 10% 57%);
+}
+[data-icon="thunder-bolt"] .art-core i:nth-child(2) {
+  inset: 14% 17%;
+  background: #fffbc2b8;
+  clip-path: polygon(47% 4%, 58% 4%, 24% 52%, 51% 52%, 26% 97%, 41% 57%, 10% 57%);
+}

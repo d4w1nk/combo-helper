@@ -1,0 +1,315 @@
+{
+  "id": "combo-ready",
+  "name": "Combo Helper",
+  "version": "0.2.8",
+  "apiVersion": 2,
+  "description": "Tracks several combos and alerts when all the selected buffs and skills for a combo are ready.",
+  "permissions": [
+    "storage",
+    "widgets",
+    "events:character",
+    "decoder:combo-effect-changed",
+    "decoder:combo-effect-removed",
+    "decoder:combo-effect-removed-sourced",
+    "decoder:combo-cooldown",
+    "decoder:combo-map-loaded",
+    "decoder:combo-effect-added",
+    "decoder:combo-effect-removed-first",
+    "decoder:combo-effect-added-sourced",
+    "decoder:combo-skill-used",
+    "decoder:combo-skill-released",
+    "decoder:combo-own-hit"
+  ],
+  "decoders": [
+    {
+      "name": "combo-effect-changed",
+      "opcode": "2B 38",
+      "immediate": true,
+      "fields": [
+        {
+          "name": "entity",
+          "type": "varint"
+        },
+        {
+          "name": "flags",
+          "type": "u8"
+        },
+        {
+          "name": "instance",
+          "type": "varint"
+        },
+        {
+          "name": "abnormal",
+          "type": "u32"
+        },
+        {
+          "name": "length",
+          "type": "u64"
+        },
+        {
+          "name": "end",
+          "type": "u64"
+        }
+      ],
+      "self": "entity"
+    },
+    {
+      "name": "combo-effect-removed",
+      "opcode": "2C 38",
+      "immediate": true,
+      "fields": [
+        {
+          "name": "entity",
+          "type": "varint"
+        },
+        {
+          "name": "entries",
+          "type": "list",
+          "count": "u8",
+          "fields": [
+            {
+              "name": "kind",
+              "type": "u8"
+            },
+            {
+              "name": "instance",
+              "type": "varint"
+            },
+            {
+              "name": "reason",
+              "type": "u8"
+            }
+          ]
+        }
+      ],
+      "self": "entity"
+    },
+    {
+      "name": "combo-effect-removed-sourced",
+      "opcode": "2C 38",
+      "immediate": true,
+      "fields": [
+        {
+          "name": "entity",
+          "type": "varint"
+        },
+        {
+          "name": "entries",
+          "type": "list",
+          "count": "u8",
+          "fields": [
+            {
+              "name": "kind",
+              "type": "u8"
+            },
+            {
+              "name": "instance",
+              "type": "varint"
+            },
+            {
+              "name": "reason",
+              "type": "u8"
+            },
+            {
+              "name": "source",
+              "type": "varint"
+            },
+            {
+              "type": "skip:8"
+            }
+          ]
+        }
+      ],
+      "self": "entity"
+    },
+    {
+      "name": "combo-cooldown",
+      "opcode": "47 38",
+      "immediate": true,
+      "fields": [
+        {
+          "name": "skills",
+          "type": "list",
+          "count": "u8",
+          "fields": [
+            {
+              "name": "group",
+              "type": "u32"
+            },
+            {
+              "name": "ms",
+              "type": "varint"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "combo-map-loaded",
+      "opcode": "21 36",
+      "immediate": true,
+      "fields": [
+        {
+          "type": "skip:4"
+        },
+        {
+          "name": "map",
+          "type": "u32"
+        }
+      ]
+    },
+    {
+      "name": "combo-effect-added",
+      "immediate": true,
+      "opcode": "2A 38",
+      "self": "entity",
+      "fields": [
+        {
+          "name": "entity",
+          "type": "varint"
+        },
+        {
+          "type": "skip:1"
+        },
+        {
+          "name": "flags",
+          "type": "u8"
+        },
+        {
+          "name": "instance",
+          "type": "varint"
+        },
+        {
+          "name": "abnormal",
+          "type": "u32"
+        },
+        {
+          "name": "length",
+          "type": "u64"
+        },
+        {
+          "name": "end",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "opcode": "2C 38",
+      "name": "combo-effect-removed-first",
+      "self": "entity",
+      "immediate": true,
+      "fields": [
+        {
+          "name": "entity",
+          "type": "varint"
+        },
+        {
+          "name": "count",
+          "type": "u8"
+        },
+        {
+          "name": "kind",
+          "type": "u8"
+        },
+        {
+          "name": "instance",
+          "type": "varint"
+        }
+      ]
+    },
+    {
+      "name": "combo-effect-added-sourced",
+      "opcode": "2A 38",
+      "immediate": true,
+      "fields": [
+        {
+          "name": "entity",
+          "type": "varint"
+        },
+        {
+          "type": "skip:1"
+        },
+        {
+          "name": "flags",
+          "type": "u8"
+        },
+        {
+          "name": "instance",
+          "type": "varint"
+        },
+        {
+          "name": "abnormal",
+          "type": "u32"
+        },
+        {
+          "name": "length",
+          "type": "u64"
+        },
+        {
+          "name": "end",
+          "type": "u64"
+        },
+        {
+          "name": "caster",
+          "type": "varint"
+        },
+        {
+          "name": "level",
+          "type": "u8"
+        },
+        {
+          "name": "skill",
+          "type": "u32"
+        }
+      ],
+      "self": "entity"
+    },
+    {
+      "name": "combo-skill-used",
+      "opcode": "01 38",
+      "immediate": true,
+      "fields": [
+        {
+          "type": "skip:3"
+        },
+        {
+          "name": "skill",
+          "type": "u32"
+        }
+      ]
+    },
+    {
+      "name": "combo-skill-released",
+      "opcode": "1E 38",
+      "immediate": true,
+      "fields": [
+        {
+          "type": "skip:3"
+        },
+        {
+          "name": "skill",
+          "type": "u32"
+        }
+      ]
+    },
+    {
+      "name": "combo-own-hit",
+      "opcode": "04 38",
+      "self": "actor",
+      "immediate": true,
+      "fields": [
+        { "name": "target", "type": "varint" },
+        { "name": "flags", "type": "varint" },
+        { "name": "marker", "type": "varint" },
+        { "name": "actor", "type": "varint" },
+        { "name": "skill", "type": "u32" }
+      ]
+    }
+  ],
+  "ui": {
+    "panel": {
+      "height": 680,
+      "width": 370
+    }
+  }
+}
