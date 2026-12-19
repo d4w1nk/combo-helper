@@ -1,7 +1,7 @@
 {
   "id": "combo-ready",
   "name": "Combo Helper",
-  "version": "0.2.8",
+  "version": "0.2.9",
   "apiVersion": 2,
   "description": "Tracks several combos and alerts when all the selected buffs and skills for a combo are ready.",
   "permissions": [
