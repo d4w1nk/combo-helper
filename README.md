@@ -1,10 +1,10 @@
-# Combo Helper v0.2.8
+# Combo Helper v0.2.9
 
 Combo Helper is a community plugin for the official A2Tools DPS Meter. It tracks the buffs and skill cooldowns you choose, then shows a movable icon and plays an optional sound when the combo is ready.
 
 ## Installation
 
-1. Download `Combo-Helper-v0.2.8.zip` from [Releases](https://github.com/d4w1nk/combo-helper/releases) and extract it.
+1. Download `Combo-Helper-v0.2.9.zip` from [Releases](https://github.com/d4w1nk/combo-helper/releases) and extract it.
 2. In the [official A2Tools DPS Meter](https://github.com/taengu/A2Tools-DPS-Meter/releases), go to **Settings → Plugins** and turn on **Plugin developer mode**.
 3. Click **Load plugin folder…** and select the extracted **combo-ready** folder.
 4. Open **Combo Helper** settings.
@@ -37,7 +37,7 @@ Keep the plugin panel loaded in A2Tools DPS Meter. Use the panel's hide or minim
 
 ## Upgrade from Combo Ready
 
-To update from **Combo Ready**, unload the old folder and load the v0.2.8 **combo-ready** folder in the same A2Tools profile. Existing combos, per-character cooldowns, and icon positions carry over.
+To update from **Combo Ready**, unload the old folder and load the v0.2.9 **combo-ready** folder in the same A2Tools profile. Existing combos, per-character cooldowns, and icon positions carry over.
 
 ## Source and credits
 
